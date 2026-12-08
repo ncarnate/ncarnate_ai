@@ -2,18 +2,24 @@
 
 ## What this repo is
 
-`ncarnate.ai` is the public site for Ncarnate: a single page of type. It is
-minimal on purpose, and its quality lives in the details: the measure, the
+`ncarnate.ai` is the public site for Ncarnate: a home page of type, and the
+company's legal documents set the same way. It is minimal on purpose, and its quality lives in the details: the measure, the
 small caps, the hover states, dark-mode weight. **This repository is public and
 Pages serves the root**, so anything committed is readable by anyone. Before
 adding a file, ask whether it should be.
 
 ## Project Structure
 
-- `index.html` — the entire site, hand-written: markup, one `<style>` block,
+- `index.html` — the home page, hand-written: markup, one `<style>` block,
   no build step. Edit it directly. Its only script assembles Ash's number
   and address from fragments: never write either out whole in the HTML, which
   is what scrapers read.
+- `legal/terms.html`, `legal/privacy.html`, `legal/sms.html` — the Terms of
+  Service, Privacy Policy and SMS Terms, served at `/legal/terms`,
+  `/legal/privacy` and `/legal/sms`. Hand-written too, and the only copy: a
+  change to the wording is a commit here, with the document's **Effective**
+  date changed in the same commit. `legal/legal.css` styles all three and
+  repeats `index.html`'s font face and colours; change both together.
 - `favicon.svg` — the N mark, square-padded, ink switching with the theme.
 - `fonts/` — `source-serif-4.woff2` (subset; the regeneration command is in
   README.md) and its `OFL.txt`. Keep the licence with the font.

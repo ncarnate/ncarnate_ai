@@ -36,9 +36,6 @@ repository is public, so its history is the public record of every version.
 When the terms change, change the **Effective** date at the top of the document
 in the same commit.
 
-The app's old addresses, `app.ncarnate.ai/legal/*`, redirect here for good.
-They are in applications already filed, so never reuse or drop them.
-
 The SMS Terms write a program number out whole, unlike the home page: a carrier's
 reviewer has to read it in the page, with or without JavaScript.
 
