@@ -3,10 +3,11 @@
 ## What this repo is
 
 `ncarnate.ai` is the public site for Ncarnate: a home page of type, and the
-company's legal documents set the same way. It is minimal on purpose, and its quality lives in the details: the measure, the
-small caps, the hover states, dark-mode weight. **This repository is public and
-Pages serves the root**, so anything committed is readable by anyone. Before
-adding a file, ask whether it should be.
+company's legal documents set the same way. It is minimal on purpose, and its
+quality lives in the details: the measure, the small caps, the hover states,
+dark-mode weight. **This repository is public and Pages serves the root**, so
+anything committed is readable by anyone. Before adding a file, ask whether it
+should be.
 
 ## Project Structure
 
