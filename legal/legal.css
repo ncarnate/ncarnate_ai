@@ -1,0 +1,249 @@
+/* The legal pages: the home page's paper, ink and typeface at a reading size. These are
+   documents to get through, where the home page is a few paragraphs to look at. The font face
+   and the colours repeat index.html's, which keeps its styles inline; change both together. */
+
+@font-face {
+  font-family: "Source Serif";
+  src: url("/fonts/source-serif-4.woff2") format("woff2");
+  font-weight: 340 600;
+  font-display: block;
+}
+
+:root {
+  color-scheme: light dark;
+  --paper: #fbfaf8;
+  --ink: #231f20;
+  --quiet: color-mix(in oklab, var(--ink) 56%, var(--paper));
+  --rule: color-mix(in oklab, var(--ink) 26%, var(--paper));
+  /* The display drawing runs thin at a reading size; a little weight stands in for the text
+     cut, as it does in the home page's footer. */
+  --weight: 420;
+  --settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --margin: clamp(1.5rem, 5vw, 5rem);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131211;
+    --ink: #e9e6e1;
+    --weight: 380; /* light type on a dark ground reads heavier: the home page's 40 back */
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  box-sizing: border-box;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  --space: max(min(var(--margin), 7svh), 2.5rem);
+  padding: var(--space) var(--margin);
+  padding-left: max(var(--margin), env(safe-area-inset-left));
+  padding-right: max(var(--margin), env(safe-area-inset-right));
+  padding-bottom: max(var(--space), env(safe-area-inset-bottom));
+  font-family: "Source Serif", Georgia, serif;
+  font-weight: var(--weight);
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.5;
+  font-kerning: normal;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* The mark is the way home, the same size and in the same corner as on the home page. */
+header a {
+  display: inline-block;
+  color: inherit;
+}
+
+.mark {
+  display: block;
+  height: clamp(2.125rem, 1.85rem + 0.9vw, 2.875rem);
+  width: auto;
+  fill: currentColor;
+}
+
+/* About 70 characters a line: the long measure a contract is read at, and no longer. */
+main {
+  max-width: 34em;
+  padding-top: var(--space);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: 2em;
+  font-weight: var(--weight);
+  line-height: 1.12;
+  letter-spacing: -0.014em;
+  margin-bottom: 0.5lh;
+}
+
+/* The effective date, under the title. */
+h1 + p {
+  color: var(--quiet);
+}
+
+h2 {
+  font-size: 1.2em;
+  font-weight: calc(var(--weight) + 160);
+  line-height: 1.25;
+  letter-spacing: -0.006em;
+  margin-top: 2.2lh;
+  margin-bottom: 0.6lh;
+}
+
+/* True small caps set a sub-heading apart from a section's heading without a third size. */
+h3 {
+  font-size: 1em;
+  font-weight: calc(var(--weight) + 80);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.05em;
+  margin-top: 1.4lh;
+  margin-bottom: 0.3lh;
+}
+
+p {
+  margin: 0 0 0.7lh;
+  text-wrap: pretty;
+}
+
+strong {
+  font-weight: calc(var(--weight) + 160);
+}
+
+ul,
+ol {
+  margin: 0 0 0.7lh;
+  padding-left: 1.3em;
+}
+
+li + li {
+  margin-top: 0.3lh;
+}
+
+li::marker {
+  color: var(--quiet);
+}
+
+/* The notice that points at the sections a reader must not miss. */
+blockquote {
+  margin: 1lh 0;
+  padding-left: 1.1em;
+  border-left: max(1px, 0.055em) solid var(--rule);
+}
+
+blockquote p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: max(1px, 0.055em);
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.22em;
+  transition:
+    color 0.4s var(--settle),
+    text-decoration-color 0.4s var(--settle);
+}
+
+@media (hover: hover) {
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+a:focus-visible {
+  outline: max(1.5px, 0.06em) solid currentColor;
+  outline-offset: 0.2em;
+  border-radius: 0.1em;
+  text-decoration-color: currentColor;
+}
+
+/* The home page's footer, word for word, so the company and the three documents sit under
+   each of them; the page being read stays in ink. */
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 2em;
+  margin-top: 4em;
+  font-size: clamp(0.8125rem, 0.77rem + 0.15vw, 0.9375rem);
+  line-height: 1.36;
+  letter-spacing: 0.005em;
+  color: var(--quiet);
+}
+
+footer p,
+footer ul {
+  margin: 0;
+}
+
+footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 2em;
+  padding: 0;
+  list-style: none;
+}
+
+footer li + li {
+  margin-top: 0;
+}
+
+footer a {
+  text-decoration-color: transparent;
+}
+
+footer a[aria-current] {
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  footer a:hover {
+    color: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+  }
+}
+
+/* A contract gets printed and filed: ink on white, the full width of the sheet. */
+@media print {
+  :root {
+    --paper: #fff;
+    --ink: #000;
+  }
+
+  body {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    font-size: 10.5pt;
+  }
+
+  main {
+    max-width: none;
+  }
+}

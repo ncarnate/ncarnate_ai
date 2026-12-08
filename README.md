@@ -1,11 +1,15 @@
 # ncarnate.ai
 
 The public site for Ncarnate, served from GitHub Pages (`CNAME` pins
-`ncarnate.ai`). One hand-written HTML file, one typeface, no build step. The
+`ncarnate.ai`). Hand-written HTML, one typeface, no build step. The
 only JavaScript is a few inline lines that assemble Ash's phone number and
 address, so neither appears whole in the HTML for scrapers to harvest.
 
-- `index.html` — the whole page: markup and styles, edited directly.
+- `index.html` — the home page: markup and styles, edited directly.
+- `legal/terms.html`, `legal/privacy.html`, `legal/sms.html` — the Terms of Service,
+  Privacy Policy and SMS Terms, served at `/legal/terms`, `/legal/privacy` and
+  `/legal/sms`. This HTML is the source: there is no other copy to keep in step.
+- `legal/legal.css` — the three documents' shared styles.
 - `favicon.svg` — the mark; its ink follows the browser's light or dark theme.
 - `fonts/source-serif-4.woff2` — Source Serif 4 (SIL OFL, licence beside it),
   cut down for this page; see below.
@@ -16,6 +20,24 @@ Preview exactly what Pages serves:
 ```sh
 python3 -m http.server 8000   # from the repository root → http://localhost:8000
 ```
+
+`python3 -m http.server` wants the extension, `/legal/terms.html`; Pages answers
+`/legal/terms` from the same file.
+
+## Legal pages
+
+The legal documents live here, on the company's own domain, and not in the app.
+A reviewer vetting `ncarnate.ai` for a carrier or a marketplace finds them on the
+site they are checking, and they stay up when the app is down or mid-deploy. It
+is where Stripe (`stripe.com/legal`) and Slack (`slack.com/legal`) keep theirs.
+
+A change to the wording is a commit here, live when Pages publishes it. This
+repository is public, so its history is the public record of every version.
+When the terms change, change the **Effective** date at the top of the document
+in the same commit.
+
+The SMS Terms write a program number out whole, unlike the home page: a carrier's
+reviewer has to read it in the page, with or without JavaScript.
 
 ## Typography
 
