@@ -1,42 +1,51 @@
 /* The legal pages: the home page's paper, ink and typeface at a reading size. These are
    documents to get through, where the home page is a few paragraphs to look at. The font face
-   and the colours repeat index.html's, which keeps its styles inline; change both together. */
+   and the colours repeat the home page’s inline styles; change both together. */
 
 @font-face {
-  font-family: "Source Serif";
+  font-family: "Ncarnate Serif";
   src: url("/fonts/source-serif-4.woff2") format("woff2");
   font-weight: 340 600;
-  font-display: block;
+  font-display: swap;
+}
+
+/* Match the measure while the font loads, without a second download. */
+@font-face {
+  font-family: "Measured Georgia";
+  src: local("Georgia");
+  font-weight: 340 600;
+  size-adjust: 97.5%;
 }
 
 :root {
   color-scheme: light dark;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scrollbar-gutter: stable;
   --paper: #fbfaf8;
   --ink: #231f20;
-  --quiet: color-mix(in oklab, var(--ink) 56%, var(--paper));
+  --quiet: color-mix(in oklab, var(--ink) 62%, var(--paper));
+  --reach: #2f5a89;
   --rule: color-mix(in oklab, var(--ink) 26%, var(--paper));
   /* The display drawing runs thin at a reading size; a little weight stands in for the text
      cut, as it does in the home page's footer. */
   --weight: 420;
   --settle: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --margin: clamp(1.5rem, 5vw, 5rem);
+  /* With enlarged type, yield a little margin rather than breaking a phone number. */
+  --margin: clamp(min(1.5rem, 6.25vw), 5vw, 5rem);
   background: var(--paper);
   color: var(--ink);
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root {
     --paper: #131211;
     --ink: #e9e6e1;
+    --reach: #9cbde0;
     --weight: 380; /* light type on a dark ground reads heavier: the home page's 40 back */
   }
-}
-
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
@@ -45,12 +54,13 @@ body {
   min-height: 100svh;
   display: grid;
   grid-template-rows: auto 1fr auto;
+  overflow-wrap: anywhere;
   --space: max(min(var(--margin), 7svh), 2.5rem);
-  padding: var(--space) var(--margin);
+  padding-top: max(var(--space), env(safe-area-inset-top));
   padding-left: max(var(--margin), env(safe-area-inset-left));
   padding-right: max(var(--margin), env(safe-area-inset-right));
   padding-bottom: max(var(--space), env(safe-area-inset-bottom));
-  font-family: "Source Serif", Georgia, serif;
+  font-family: "Ncarnate Serif", "Measured Georgia", Georgia, serif;
   font-weight: var(--weight);
   font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
   line-height: 1.5;
@@ -65,7 +75,8 @@ body {
 
 /* The mark is the way home, the same size and in the same corner as on the home page. */
 header a {
-  display: inline-block;
+  display: block;
+  width: fit-content;
   color: inherit;
 }
 
@@ -78,6 +89,7 @@ header a {
 
 /* About 70 characters a line: the long measure a contract is read at, and no longer. */
 main {
+  container-type: inline-size;
   max-width: 34em;
   padding-top: var(--space);
 }
@@ -148,7 +160,7 @@ li::marker {
 blockquote {
   margin: 1lh 0;
   padding-left: 1.1em;
-  border-left: max(1px, 0.055em) solid var(--rule);
+  border-left: max(0.0625rem, 0.055em) solid var(--rule);
 }
 
 blockquote p {
@@ -158,55 +170,94 @@ blockquote p {
 a {
   color: inherit;
   text-decoration-line: underline;
-  text-decoration-thickness: max(1px, 0.055em);
+  text-decoration-thickness: max(0.0625rem, 0.055em);
   text-decoration-color: var(--rule);
   text-underline-offset: 0.22em;
   transition:
     color 0.4s var(--settle),
-    text-decoration-color 0.4s var(--settle);
+    text-decoration-color 0.4s var(--settle),
+    text-underline-offset 0.4s var(--settle);
+}
+
+/* Deep links should land below a phone's camera cutout. */
+:target {
+  scroll-margin-top: max(1.5lh, env(safe-area-inset-top));
+}
+
+/* Prefer a single line, but let the office number wrap at high zoom. */
+a[href^="tel:"],
+.office {
+  display: inline-block;
+  max-width: 100%;
+}
+
+/* Inline titles keep their punctuation. Let narrow columns break at address separators. */
+@container (min-width: 12em) {
+  main a[href^="/legal/"],
+  a[href^="mailto:"] {
+    white-space: nowrap;
+  }
 }
 
 @media (hover: hover) {
   a:hover {
     text-decoration-color: currentColor;
+    text-underline-offset: 0.16em;
   }
 }
 
 a:focus-visible {
-  outline: max(1.5px, 0.06em) solid currentColor;
-  outline-offset: 0.2em;
+  outline: max(0.09375rem, 0.06em) solid currentColor;
+  outline-offset: 0.08em;
+  text-underline-offset: 0.16em;
   border-radius: 0.1em;
   text-decoration-color: currentColor;
 }
 
-/* The home page's footer, word for word, so the company and the three documents sit under
-   each of them; the page being read stays in ink. */
-footer {
+/* Match the mark’s position on the home page on narrow screens. */
+@media (max-width: 38rem) {
+  body {
+    --space: 2rem;
+  }
+}
+
+/* Keep the home page’s single line of company details and links.
+   The documents also distinguish the office line from Ash’s SMS number. */
+footer,
+footer ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4em 2em;
+  column-gap: 2em;
+}
+
+footer {
+  row-gap: 0.4em;
   margin-top: 4em;
   font-size: clamp(0.8125rem, 0.77rem + 0.15vw, 0.9375rem);
   line-height: 1.36;
+  font-weight: calc(var(--weight) + 10);
   letter-spacing: 0.005em;
   color: var(--quiet);
 }
 
-footer p,
-footer ul {
+footer p {
   margin: 0;
 }
 
+/* Give the small type a larger tap target without moving the baseline. */
 footer ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4em 2em;
+  margin: -0.25em 0;
   padding: 0;
   list-style: none;
 }
 
 footer li + li {
   margin-top: 0;
+}
+
+footer ul a {
+  display: block;
+  padding-block: 0.25em;
 }
 
 footer a {
@@ -234,6 +285,7 @@ footer a[aria-current] {
   :root {
     --paper: #fff;
     --ink: #000;
+    --reach: #000;
   }
 
   body {
@@ -245,5 +297,14 @@ footer a[aria-current] {
 
   main {
     max-width: none;
+  }
+
+  h1, h2, h3 {
+    break-after: avoid;
+  }
+
+  p, li {
+    orphans: 3;
+    widows: 3;
   }
 }

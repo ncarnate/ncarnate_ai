@@ -1,9 +1,11 @@
 # ncarnate.ai
 
 The public site for Ncarnate, served from GitHub Pages (`CNAME` pins
-`ncarnate.ai`). Hand-written HTML, one typeface, no build step. The
-only JavaScript is a few inline lines that assemble Ash's phone number and
-address, so neither appears whole in the HTML for scrapers to harvest.
+`ncarnate.ai`). Hand-written HTML, one typeface, no build step. The home page
+opens a `#sms` contact dialog (`Text`, `WhatsApp`, `Email`) with inline SMS
+opt-in disclosures and links to the legal pages, working with or without
+JavaScript; a few inline lines enhance dialog focus/history and prefill the
+greeting.
 
 - `index.html` — the home page: markup and styles, edited directly.
 - `legal/terms.html`, `legal/privacy.html`, `legal/sms.html` — the Terms of Service,
@@ -36,8 +38,9 @@ repository is public, so its history is the public record of every version.
 When the terms change, change the **Effective** date at the top of the document
 in the same commit.
 
-The SMS Terms write a program number out whole, unlike the home page: a carrier's
-reviewer has to read it in the page, with or without JavaScript.
+The `#sms` contact dialog on the home page holds the SMS opt-in call to action
+and disclosures in plain HTML (readable with or without JavaScript), alongside
+the three standalone legal pages under `/legal/`.
 
 ## Typography
 
