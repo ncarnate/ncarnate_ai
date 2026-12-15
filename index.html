@@ -367,14 +367,27 @@
     }
 
     .notice p {
-      /* Run edge to edge under the hairline and balance lines to avoid a short last line. */
-      margin: 0;
+      /* Keep the rates and reply instructions balanced in a tight centered block. */
+      max-width: 21em;
+      margin: 0 auto;
       text-wrap: balance;
     }
 
-    .notice a {
-      color: var(--reach);
-      text-decoration-color: color-mix(in oklab, var(--reach) 45%, var(--paper));
+    .policies {
+      margin-top: 0.65lh;
+      display: flex;
+      justify-content: center;
+      gap: 0.55em;
+      color: var(--ink);
+    }
+
+    .policies a {
+      margin-block: -0.25em;
+      padding-block: 0.25em;
+    }
+
+    .policies span {
+      color: var(--quiet);
     }
 
     /* Keep the policy links in view after rotating a phone, at the same reading size. */
@@ -398,6 +411,10 @@
 
       .notice {
         padding-top: 0.75rem;
+      }
+
+      .policies {
+        margin-top: 0.375lh;
       }
     }
 
@@ -426,6 +443,15 @@
         flex: none;
         width: 1.75em;
         height: 1.75em;
+      }
+
+      .policies {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .policies span {
+        display: none;
       }
     }
 
@@ -659,8 +685,7 @@
           </a>
         </li>
         <li>
-          <a class="whatsapp" href="https://wa.me/1&#52;15&#57;06&#57;686" rel="noreferrer"
-            aria-describedby="disclosure">
+          <a class="whatsapp" href="https://wa.me/1&#52;15&#57;06&#57;686" rel="noreferrer">
             <svg viewBox="-16 -17 206 206" aria-hidden="true">
               <path fill-rule="evenodd" d="m12.97 161.24 10.44-38.11a73.42 73.42 0 0 1-9.82
                 -36.77c.017-40.56 33.02-73.55 73.58-73.55 19.68.01 38.15 7.67 52.05 21.57
@@ -681,8 +706,7 @@
           </a>
         </li>
         <li>
-          <a class="mail" href="mailto:&#97;sh&#64;ncarnate.ai?subject=Hello"
-            aria-describedby="disclosure">
+          <a class="mail" href="mailto:&#97;sh&#64;ncarnate.ai?subject=Hello">
             <svg viewBox="0 0 64 64" aria-hidden="true">
               <path d="M11.5 15h41a3.7 3.7 0 0 1 2.5 1L34.4 34a3.7 3.7 0 0 1-4.8 0L9 16
                 a3.7 3.7 0 0 1 2.5-1ZM8 18.4 23.7 32 8 45.6ZM56 18.4V45.6L40.3 32Z
@@ -696,13 +720,15 @@
 
       <div class="notice">
         <p id="disclosure">
-          By texting, you agree to automated AI texts from Ncarnate Inc. for support and
-          requested updates (no marketing), and to our <a href="/legal/sms">SMS Terms</a>.
+          By texting, you agree to AI support and update texts from Ncarnate Inc.
           Message frequency varies. Message and data rates may apply.
           Reply HELP for help, STOP to opt out.
-          By messaging or emailing us, you agree to our <a href="/legal/terms">Terms of Service</a>;
-          see our <a href="/legal/privacy#text-messages">Privacy Policy</a>.
         </p>
+        <div class="policies">
+          <a href="/legal/privacy#text-messages">Privacy Policy</a>
+          <span aria-hidden="true">·</span>
+          <a href="/legal/sms">SMS Terms</a>
+        </div>
       </div>
 
       <a class="close" href="#talk" aria-label="Close">
