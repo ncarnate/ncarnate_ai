@@ -745,7 +745,8 @@
     const talk = document.getElementById('talk');
 
     // Keep the destinations usable without script and the editable greeting in one place.
-    const greeting = encodeURIComponent("Hi, I'm interested in Ncarnate.").replace("'", '%27');
+    const greeting = encodeURIComponent("Hi, I'd like to Ncarnate my own AI agent.")
+      .replace("'", '%27');
 
     // Apple Messages takes &body where Android uses the standard ?body.
     const apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
