@@ -372,6 +372,10 @@
       margin: 0 auto;
       text-wrap: balance;
     }
+    .notice .number {
+      color: var(--ink);
+      white-space: nowrap;
+    }
 
     .policies {
       margin-top: 0.65lh;
@@ -720,7 +724,9 @@
 
       <div class="notice">
         <p id="disclosure">
-          By texting, you agree to AI support and update texts from Ncarnate Inc.
+          <!-- The number in sight, so a carrier reviewer on a desktop sees where to text. -->
+          By texting <span class="number">+1&nbsp;(&#55;02)&nbsp;&#56;33-&#49;478</span>,
+          you agree to AI support and update texts from Ncarnate Inc.
           Message frequency varies. Message and data rates may apply.
           Reply HELP for help, STOP to opt out.
         </p>
