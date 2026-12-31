@@ -2,6 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+    // Old links described SMS enrollment, not the separate direct contact dialog.
+    function followSmsLink() {
+      if (location.hash === '#sms') location.replace('/sms');
+    }
+
+    followSmsLink();
+    addEventListener('hashchange', followSmsLink);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="format-detection" content="telephone=no">
   <title>Ncarnate</title>
@@ -186,7 +195,6 @@
     }
 
     dialog {
-      --muted: color-mix(in oklab, var(--ink) 68%, var(--paper));
       --hairline: color-mix(in oklab, var(--ink) 14%, transparent);
       --shade: color-mix(in srgb, var(--paper) 55%, transparent);
       --shadow:
@@ -236,7 +244,7 @@
       }
     }
 
-    /* Even without native dialog support, only the review fragment opens the panel. */
+    /* Even without native dialog support, only the contact fragment opens the panel. */
     dialog:not([open]) {
       display: none;
     }
@@ -262,7 +270,7 @@
     }
 
     .sheet {
-      padding: 3rem clamp(0.875rem, 5vw, 1.75rem) 1.5rem;
+      padding: 2.65rem clamp(0.75rem, 4vw, 1.5rem) 2rem;
     }
 
     .close {
@@ -292,7 +300,7 @@
       overflow-wrap: normal;
       gap: 0.25em;
       list-style: none;
-      margin: 0 0 1.5rem;
+      margin: 0;
       padding: 0;
       font-size: 1rem;
       font-weight: calc(var(--weight) + 40);
@@ -356,113 +364,11 @@
       transform: scale(0.94);
     }
 
-    .notice {
-      border-top: 0.0625rem solid var(--hairline);
-      padding-top: 1.15rem;
-      color: var(--muted);
-      font-size: 0.9375rem;
-      line-height: 1.36;
-      letter-spacing: 0;
-      font-weight: calc(var(--weight) + 25);
-    }
-
-    .notice p {
-      /* Keep the rates and reply instructions balanced in a tight centered block. */
-      max-width: 21em;
-      margin: 0 auto;
-      text-wrap: balance;
-    }
-    .notice .number {
-      color: var(--ink);
-      white-space: nowrap;
-    }
-
-    .policies {
-      margin-top: 0.65lh;
-      display: flex;
-      justify-content: center;
-      gap: 0.55em;
-      color: var(--ink);
-    }
-
-    .policies a {
-      margin-block: -0.25em;
-      padding-block: 0.25em;
-    }
-
-    .policies span {
-      color: var(--quiet);
-    }
-
-    /* Keep the policy links in view after rotating a phone, at the same reading size. */
-    @media (orientation: landscape) and (max-height: 28rem) {
-      .sheet {
-        padding-bottom: 0.875rem;
-      }
-
-      .channels {
-        margin-bottom: 0.75rem;
-      }
-
-      .channels a {
-        gap: 0.375em;
-      }
-
-      .channels svg {
-        width: 2.5em;
-        height: 2.5em;
-      }
-
-      .notice {
-        padding-top: 0.75rem;
-      }
-
-      .policies {
-        margin-top: 0.375lh;
-      }
-    }
-
-    /* Give the disclosure a little more room on the smallest phones. */
-    @container (max-width: 18.25rem) {
-      .sheet {
-        padding-inline: min(0.75rem, 5cqi);
-      }
-    }
-
-    /* At large text sizes give each choice a row rather than splitting a label. */
     @container (max-width: 16rem) {
       .channels {
         grid-template-columns: 1fr;
+        gap: 1rem;
         overflow-wrap: anywhere;
-        margin-bottom: 1rem;
-      }
-
-      .channels a {
-        flex-flow: row wrap;
-        min-height: 2.75em;
-        box-sizing: border-box;
-      }
-
-      .channels svg {
-        flex: none;
-        width: 1.75em;
-        height: 1.75em;
-      }
-
-      .policies {
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .policies span {
-        display: none;
-      }
-    }
-
-    /* At extreme zoom the icon and its label no longer fit side by side. */
-    @container (max-width: 8rem) {
-      .channels a {
-        flex-direction: column;
       }
     }
 
@@ -553,6 +459,18 @@
       padding-block: 0.25em;
     }
 
+    /* Keep the SMS links together rather than orphaning the fourth footer item. */
+    @media (max-width: 28rem) {
+      footer ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, max-content));
+      }
+
+      footer ul a {
+        padding-block: 0.5em;
+      }
+    }
+
     footer a {
       text-decoration-color: transparent;
     }
@@ -576,7 +494,7 @@
       }
     }
 
-    /* A printed disclosure shouldn't include the blurred page or the close control. */
+    /* A printed contact panel shouldn't include the blurred page or the close control. */
     @media print {
       body:has(dialog[open], dialog:target:not([data-modal])) > :not(dialog),
       .close {
@@ -638,8 +556,8 @@
 
     <p class="invitation">
       <span>Want to work with us?</span>
-      <span><a id="talk" href="#sms" aria-haspopup="dialog"
-        aria-controls="sms">Talk with our agent</a>.</span>
+      <span><a id="talk" href="#direct" aria-haspopup="dialog"
+        aria-controls="direct">Talk with our agent</a>.</span>
     </p>
 
     <ul class="actions">
@@ -665,14 +583,15 @@
       <li><a href="/legal/terms">Terms of Service</a></li>
       <li><a href="/legal/privacy">Privacy Policy</a></li>
       <li><a href="/legal/sms">SMS Terms</a></li>
+      <li><a id="sms" href="/sms">SMS Opt-in</a></li>
     </ul>
   </footer>
 
-  <dialog id="sms" aria-label="Talk with our agent" closedby="any">
+  <dialog id="direct" aria-label="Talk with our agent" closedby="any">
     <div class="sheet">
       <ul class="channels">
         <li>
-          <a class="text" href="sms:+1&#55;02&#56;33&#49;478" aria-describedby="disclosure">
+          <a class="text" href="sms:+1&#52;15&#57;06&#57;686">
             <svg viewBox="0 0 66 66" aria-hidden="true">
               <path d="M33 11.5A24.25 20.2 0 0 0 8.75 31.7a24.25 20.2 0 0 0 11.8 17.3
                 27.4 20.2 0 0 1-4.25 5.95 23.86 20.22 0 0 0 9.86-3.88
@@ -715,21 +634,6 @@
         </li>
       </ul>
 
-      <div class="notice">
-        <p id="disclosure">
-          <!-- The number in sight, so a carrier reviewer on a desktop sees where to text. -->
-          By texting <span class="number">+1&nbsp;(&#55;02)&nbsp;&#56;33-&#49;478</span>,
-          you agree to AI support and update texts from Ncarnate Inc.
-          Message frequency varies. Message and data rates may apply.
-          Reply HELP for help, STOP to opt out.
-        </p>
-        <div class="policies">
-          <a href="/legal/privacy#text-messages">Privacy Policy</a>
-          <span aria-hidden="true">·</span>
-          <a href="/legal/sms">SMS Terms</a>
-        </div>
-      </div>
-
       <a class="close" href="#talk" aria-label="Close">
         <svg viewBox="0 0 16 16" aria-hidden="true">
           <path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="1.4"
@@ -740,7 +644,7 @@
   </dialog>
 
   <script>
-    const panel = document.getElementById('sms');
+    const panel = document.getElementById('direct');
     const talk = document.getElementById('talk');
 
     // Keep the destinations usable without script and the editable greeting in one place.
@@ -753,12 +657,13 @@
     panel.querySelector('.whatsapp').href += '?text=' + greeting;
     panel.querySelector('.mail').href += '&body=' + greeting;
 
-    // The same URL works from the invitation, the Back button and a direct review link.
     if (panel.showModal) {
       panel.dataset.modal = '';
       panel.autofocus = true;
+      let goingBack = false;
 
       function syncPanel() {
+        goingBack = false;
         if (location.hash !== talk.hash) {
           panel.close();
         } else if (!panel.open) {
@@ -783,16 +688,21 @@
         }
       });
 
-      // Back already changed the URL. Only unwind our own entry, never a direct review link.
       panel.addEventListener('close', () => {
-        if (panel.open) return;
+        // After a quick Back, Forward and Escape, two close events can precede one hashchange.
+        if (panel.open || goingBack) return;
         talk.focus({
           preventScroll: true
         });
 
+        // Only unwind our own entry, never a direct link from outside the site.
         if (location.hash !== talk.hash) return;
-        if (history.state === 'talk') history.back();
-        else history.replaceState(null, '', location.pathname + location.search);
+        if (history.state === 'talk') {
+          goingBack = true;
+          history.back();
+        } else {
+          history.replaceState(null, '', location.pathname + location.search);
+        }
       });
 
       addEventListener('hashchange', syncPanel);

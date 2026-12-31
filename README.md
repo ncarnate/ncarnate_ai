@@ -1,13 +1,12 @@
 # ncarnate.ai
 
 The public site for Ncarnate, served from GitHub Pages (`CNAME` pins
-`ncarnate.ai`). Hand-written HTML, one typeface, no build step. The home page
-opens a `#sms` contact dialog (`Text`, `WhatsApp`, `Email`) with inline SMS
-opt-in disclosures and links to the legal pages, working with or without
-JavaScript; a few inline lines enhance dialog focus/history and prefill the
-greeting.
+`ncarnate.ai`). Hand-written HTML, no build step. The homepage’s `#direct`
+dialog opens visitor-initiated drafts in Text, WhatsApp and Email. It does
+not enroll anyone in SMS. Old `#sms` links lead to the opt-in form.
 
 - `index.html` — the home page: markup and styles, edited directly.
+- `sms.html` — the standalone SMS Opt-in page served at `/sms`.
 - `legal/terms.html`, `legal/privacy.html`, `legal/sms.html` — the Terms of Service,
   Privacy Policy and SMS Terms, served at `/legal/terms`, `/legal/privacy` and
   `/legal/sms`. This HTML is the source: there is no other copy to keep in step.
@@ -17,7 +16,7 @@ greeting.
   cut down for this page; see below.
 - `CNAME`, `.nojekyll` — Pages configuration. Production surface.
 
-Preview exactly what Pages serves:
+Preview the static pages locally:
 
 ```sh
 python3 -m http.server 8000   # from the repository root → http://localhost:8000
@@ -38,9 +37,17 @@ repository is public, so its history is the public record of every version.
 When the terms change, change the **Effective** date at the top of the document
 in the same commit.
 
-The `#sms` contact dialog on the home page holds the SMS opt-in call to action
-and disclosures in plain HTML (readable with or without JavaScript), alongside
-the three standalone legal pages under `/legal/`.
+## SMS consent
+
+The homepage footer links to `/sms`. With the optional box unchecked, Submit
+resets the form locally. A checked submission waits for the save to succeed
+at `https://api.ncarnate.ai/api/v1/sms/opt-in`. Change number retracts only
+that request. New consent is required for a replacement. No SMS is sent.
+
+The API accepts the production origin, not localhost. Keep the consent
+wording and version in sync with the gateway. The evidence at
+`legal/homepage.png` and `legal/sms-opt-in.png` shows the public path
+and empty form.
 
 ## Typography
 

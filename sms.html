@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <title>Text with Ncarnate</title>
+  <meta name="description" content="Request support and account updates by SMS from Ncarnate.">
+  <link rel="canonical" href="https://ncarnate.ai/sms">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'none'; img-src 'self';
+      connect-src https://api.ncarnate.ai/api/v1/sms/opt-in;
+      style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fdfdfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    /* Use the same card, control sizes and type scale as Ncarnate's sign-in page. */
+    :root {
+      color-scheme: light dark;
+      --page: #fdfdfc;
+      --surface: #fff;
+      --border: #e7e5e4;
+      --ink: #1c1917;
+      --text: #44403c;
+      --secondary: #57534e;
+      --muted: #78716c;
+      --placeholder: #a8a29e;
+      --danger: #b91c1c;
+      --step: 0.75rem;
+      --line: 0.0625rem;
+      --control: 2.75rem;
+      --type: system-ui, sans-serif;
+      background: var(--page);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #141311;
+        --surface: #211f1d;
+        --border: #47433f;
+        --ink: #f5f3f0;
+        --text: #e7e5e4;
+        --secondary: #d6d3d1;
+        --muted: #b5b0ab;
+        --placeholder: #a8a29e;
+        --danger: #ffb9ac;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      place-items: center;
+      padding: max(1rem, env(safe-area-inset-top)) 1rem 1rem;
+      padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+      color: var(--text);
+      font: 400 0.875rem/1.25rem var(--type);
+      overflow-wrap: anywhere;
+    }
+
+    main {
+      width: min(24rem, 100%);
+      padding: 2rem;
+      border: var(--line) solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--surface);
+    }
+
+    @media (max-width: 25rem) {
+      main {
+        padding: 1.25rem;
+      }
+    }
+
+    section,
+    form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--step);
+      margin: 0;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      color: var(--ink);
+      font: 600 1.5rem/2rem var(--type);
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    #timing,
+    #message {
+      margin: -0.75rem 0 0.5rem;
+      color: var(--secondary);
+      font: 400 1rem/1.5rem var(--type);
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 0.125rem;
+    }
+
+    button,
+    input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      padding: 0;
+      background: none;
+    }
+
+    :focus-visible {
+      outline: 0.125rem solid var(--secondary);
+      outline-offset: 0.125rem;
+    }
+
+    h1:focus {
+      outline: none;
+    }
+
+    /* A body-sized value keeps iOS from zooming the field on focus. */
+    #phone {
+      width: 100%;
+      min-width: 0;
+      min-height: var(--control);
+      padding: calc(0.5rem - var(--line)) 0.75rem;
+      border: var(--line) solid var(--border);
+      border-radius: 0.25rem;
+      background: var(--surface);
+      font: 400 1rem/1.5rem var(--type);
+    }
+
+    #phone::placeholder {
+      color: var(--placeholder);
+      font-weight: 300;
+      font-size: 0.875rem;
+      opacity: 1;
+    }
+
+    #phone:focus-visible {
+      outline-width: var(--line);
+      outline-offset: calc(-1 * var(--line));
+    }
+
+    #phone[aria-invalid="true"] {
+      border-color: var(--danger);
+      outline-color: var(--danger);
+    }
+
+    [role="alert"] {
+      margin-top: -0.25rem;
+      color: var(--danger);
+    }
+
+    .consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    #consent {
+      flex: none;
+      width: 1rem;
+      height: 1rem;
+      margin: 0.125rem 0 0;
+      accent-color: var(--ink);
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: 0.65;
+    }
+
+    .primary {
+      min-height: var(--control);
+      display: grid;
+      place-items: center;
+      padding: 0.625rem 0.75rem;
+      background: var(--ink);
+      color: var(--surface);
+      border-radius: 0.25rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    /* Use the app's caption size, with enough contrast to read the SMS disclosures. */
+    .notice {
+      color: var(--muted);
+      font: 400 0.75rem/1.0625rem var(--type);
+      text-wrap: pretty;
+    }
+
+    .policies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.875rem;
+      color: var(--secondary);
+      font: 400 0.75rem/1rem var(--type);
+    }
+
+    .policies a,
+    #edit {
+      display: inline-block;
+      padding-block: 0.25rem;
+    }
+
+    #number {
+      display: flex;
+      gap: 0.75rem;
+      align-items: baseline;
+      flex-wrap: wrap;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    #edit {
+      text-decoration: underline;
+      text-underline-offset: 0.125rem;
+    }
+
+    @media (hover: hover) {
+      a:not(.primary):hover,
+      #edit:hover {
+        color: var(--ink);
+      }
+
+      .primary:not(:disabled):hover {
+        opacity: 0.92;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section id="start" aria-labelledby="title">
+      <h1 id="title">Text with Ncarnate</h1>
+      <p id="timing">We’ll text you when messaging goes live.</p>
+
+      <form id="form" method="post" autocomplete="off" novalidate>
+        <input id="phone" type="tel" inputmode="tel" autocomplete="off" maxlength="32"
+          placeholder="Enter your mobile number" aria-label="Mobile number"
+          aria-describedby="error">
+
+        <p id="error" role="alert" hidden></p>
+
+        <label class="consent">
+          <input id="consent" type="checkbox" aria-describedby="disclosures">
+          <span>I agree to receive support and account updates by SMS from Ncarnate.</span>
+        </label>
+
+        <button class="primary" type="submit" id="action" disabled>Submit</button>
+        <noscript>Enable JavaScript to submit this form.</noscript>
+      </form>
+
+      <p class="notice" id="disclosures">
+        Message frequency varies. Message and data rates may apply.
+        Reply HELP for help or STOP to opt out.
+        We don’t share mobile information with third parties for marketing or promotions.
+      </p>
+
+      <div class="policies">
+        <a href="/legal/privacy#text-messages" target="_blank" rel="noreferrer">Privacy Policy</a>
+        <a href="/legal/sms" target="_blank" rel="noreferrer">SMS Terms</a>
+      </div>
+    </section>
+
+    <section id="result" aria-labelledby="thanks" hidden>
+      <h1 id="thanks" tabindex="-1" aria-describedby="message">Thank you.</h1>
+      <p id="message">One of our agents will be in touch.</p>
+      <div id="number">
+        <span id="last"></span>
+        <button id="edit" type="button">Change number</button>
+      </div>
+      <p id="edit-error" role="alert" hidden></p>
+      <a class="primary" href="/">Done</a>
+    </section>
+  </main>
+
+  <script>
+    const get = id => document.getElementById(id);
+    const form = get('form');
+    const phone = get('phone');
+    const consent = get('consent');
+    const action = get('action');
+    const edit = get('edit');
+    const error = get('error');
+    const invalid = 'Enter a valid 10-digit US number.';
+    const usNumber =
+      /^(?:\+?1[ .-]?)?(?:\([2-9]\d\d\)|[2-9]\d\d)[ .-]?[2-9](?!11)\d\d[ .-]?\d{4}$/;
+    let receipt;
+    let replaces;
+
+    function readNumber() {
+      const value = phone.value.trim().replace(/\s+/g, ' ');
+      if (!usNumber.test(value)) return '';
+      return value.replace(/\D/g, '').slice(-10);
+    }
+
+    function clearError() {
+      phone.removeAttribute('aria-invalid');
+      error.hidden = true;
+      error.textContent = '';
+    }
+
+    function showError(message) {
+      error.textContent = message;
+      error.hidden = false;
+      if (message === invalid) {
+        phone.setAttribute('aria-invalid', 'true');
+        phone.focus();
+      } else {
+        action.focus();
+      }
+    }
+
+    function showResult(digits) {
+      get('thanks').textContent = digits ? 'Thank you.' : 'No texts requested.';
+      get('message').textContent = digits ?
+        'One of our agents will be in touch.' : 'Your SMS preferences haven’t changed.';
+      get('last').textContent = digits ? '••• ' + digits.slice(-4) : '';
+      get('last').hidden = !digits;
+      edit.textContent = digits ? 'Change number' : 'Back to form';
+      form.reset();
+      get('start').hidden = true;
+      get('result').hidden = false;
+      get('thanks').focus();
+    }
+
+    async function save(body, expected) {
+      const response = await fetch('https://api.ncarnate.ai/api/v1/sms/opt-in', {
+        method: 'POST',
+        credentials: 'omit',
+        redirect: 'error',
+        keepalive: expected === 'corrected',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(12000)
+      });
+      const result = await response.json();
+      if (!response.ok || result.status !== expected) {
+        throw new Error(result.error?.code);
+      }
+    }
+
+    function request(digits) {
+      // One receipt per attempt, including retries after a lost response.
+      receipt ??= crypto.randomUUID();
+      return save({
+        receipt,
+        replaces,
+        phone: '+1' + digits,
+        consent: true,
+        version: '2026-12-31'
+      }, 'pending');
+    }
+
+    async function retract() {
+      await save({ correct: receipt }, 'corrected');
+      replaces = receipt;
+      receipt = undefined;
+    }
+
+    form.addEventListener('input', event => {
+      if (event.target === phone && receipt) consent.checked = false;
+      clearError();
+    });
+
+    phone.addEventListener('blur', () => {
+      const digits = readNumber();
+      if (!digits) return;
+      phone.value = '(' + digits.slice(0, 3) + ') ' + digits.slice(3, 6) + '-' + digits.slice(6);
+    });
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (action.disabled) return;
+      clearError();
+      if (!consent.checked) {
+        receipt = undefined;
+        showResult('');
+        return;
+      }
+
+      const digits = readNumber();
+      if (!digits) return showError(invalid);
+
+      let problem;
+      for (const field of form.elements) field.disabled = true;
+      try {
+        await request(digits).catch(async failure => {
+          // The first save succeeded but its response was lost, and the visitor
+          // changed the number before retrying. Close that receipt before replacing it.
+          if (failure.message !== 'INVALID_RECEIPT') throw failure;
+          await retract();
+          await request(digits);
+        });
+      } catch (failure) {
+        problem = 'We couldn’t confirm your request. Please try again.';
+        if (failure.message === 'INVALID_PHONE') problem = invalid;
+        if (failure.message === 'RATE_LIMITED') {
+          problem = 'Too many attempts. Please try again in a minute.';
+        }
+      } finally {
+        for (const field of form.elements) field.disabled = false;
+      }
+      if (problem) showError(problem);
+      else showResult(digits);
+    });
+
+    edit.addEventListener('click', async () => {
+      if (receipt) {
+        // Cancel before asking for a replacement, even if the visitor then leaves.
+        edit.disabled = true;
+        get('edit-error').hidden = true;
+        try {
+          await retract();
+        } catch {
+          get('edit-error').textContent = 'We couldn’t cancel that request. Please try again.';
+          get('edit-error').hidden = false;
+          return;
+        } finally {
+          edit.disabled = false;
+        }
+      }
+      get('last').textContent = '';
+      get('result').hidden = true;
+      get('start').hidden = false;
+      form.reset();
+      clearError();
+      phone.focus();
+    });
+
+    window.addEventListener('pageshow', () => {
+      form.reset();
+      clearError();
+    });
+    action.disabled = false;
+  </script>
+</body>
+</html>
