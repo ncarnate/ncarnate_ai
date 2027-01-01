@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <title>Text with Ncarnate · Ncarnate</title>
+  <meta name="description"
+    content="Opt in to customer support and account update texts from Ncarnate Inc.">
+  <link rel="canonical" href="https://ncarnate.ai/sms">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'none'; font-src 'self'; img-src 'self';
+      connect-src https://api.ncarnate.ai/api/v1/sms/opt-in;
+      style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131211" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Source Serif 4 at 36pt optical size, matching index.html and /legal/*. */
+    @font-face {
+      font-family: "Ncarnate Serif";
+      src: url("/fonts/source-serif-4.woff2") format("woff2");
+      font-weight: 340 600;
+      font-display: swap;
+    }
+
+    /* Match the measure while the font loads, without a second download. */
+    @font-face {
+      font-family: "Measured Georgia";
+      src: local("Georgia");
+      font-weight: 340 600;
+      size-adjust: 97.5%;
+    }
+
+    :root {
+      color-scheme: light dark;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scrollbar-gutter: stable;
+      --paper: #fbfaf8;
+      --surface: #ffffff;
+      --ink: #231f20;
+      --quiet: color-mix(in oklab, var(--ink) 62%, var(--paper));
+      --rule: color-mix(in oklab, var(--ink) 26%, var(--paper));
+      --field-border: color-mix(in oklab, var(--ink) 24%, var(--paper));
+      --placeholder: color-mix(in oklab, var(--ink) 44%, var(--paper));
+      --reach: #2f5a89;
+      --danger: #a61c1c;
+      --line: 0.0625rem;
+      --control: 2.75rem;
+      /* The display drawing runs thin at reading size; match legal.css's reading weight. */
+      --weight: 420;
+      --settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --margin: clamp(min(1.5rem, 6.25vw), 5vw, 5rem);
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    @media screen and (prefers-color-scheme: dark) {
+      :root {
+        --paper: #131211;
+        --surface: #1b1a18;
+        --ink: #e9e6e1;
+        --reach: #9cbde0;
+        --danger: #f5a091;
+        --weight: 380;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      overflow-wrap: anywhere;
+      --space: max(min(var(--margin), 7svh), 2.5rem);
+      padding-top: max(var(--space), env(safe-area-inset-top));
+      padding-left: max(var(--margin), env(safe-area-inset-left));
+      padding-right: max(var(--margin), env(safe-area-inset-right));
+      padding-bottom: max(1.8em, env(safe-area-inset-bottom));
+      font-family: "Ncarnate Serif", "Measured Georgia", Georgia, serif;
+      font-weight: var(--weight);
+      font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      line-height: 1.48;
+      font-kerning: normal;
+      font-variant-numeric: oldstyle-nums proportional-nums;
+    }
+
+    ::selection {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    /* The mark is the way home, in the same size and corner as the home and legal pages. */
+    header a {
+      display: block;
+      width: fit-content;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .mark {
+      display: block;
+      height: clamp(2.125rem, 1.85rem + 0.9vw, 2.875rem);
+      width: auto;
+      fill: currentColor;
+    }
+
+    main {
+      container-type: inline-size;
+      max-width: 28em;
+      padding-top: var(--space);
+    }
+
+    section,
+    form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.9em;
+      margin: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2em;
+      font-weight: var(--weight);
+      line-height: 1.12;
+      letter-spacing: -0.014em;
+      text-wrap: balance;
+    }
+
+    h1:focus {
+      outline: none;
+    }
+
+    p {
+      margin: 0;
+      text-wrap: pretty;
+    }
+
+    #subhead,
+    #message {
+      margin-top: -0.35em;
+      margin-bottom: 0.35em;
+      color: var(--quiet);
+    }
+
+    .field {
+      display: grid;
+      gap: 0.35em;
+    }
+
+    .field-label {
+      font-size: 0.92em;
+      font-weight: calc(var(--weight) + 60);
+      color: var(--ink);
+    }
+
+    a {
+      color: inherit;
+      text-decoration-line: underline;
+      text-decoration-thickness: max(0.0625rem, 0.055em);
+      text-decoration-color: var(--rule);
+      text-underline-offset: 0.22em;
+      transition:
+        color 0.4s var(--settle),
+        text-decoration-color 0.4s var(--settle),
+        text-underline-offset 0.4s var(--settle);
+    }
+
+    button,
+    input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      padding: 0;
+      background: none;
+    }
+
+    :focus-visible {
+      outline: max(0.09375rem, 0.06em) solid currentColor;
+      outline-offset: 0.16em;
+      border-radius: 0.1em;
+    }
+
+    /* At least 1rem prevents iOS Safari from zooming the field on focus. */
+    #phone {
+      width: 100%;
+      min-width: 0;
+      min-height: var(--control);
+      padding: 0.5em 0.75em;
+      border: var(--line) solid var(--field-border);
+      border-radius: 0.25em;
+      background: var(--surface);
+      font-size: max(1rem, 1em);
+      line-height: 1.4;
+      font-variant-numeric: lining-nums tabular-nums;
+      transition: border-color 0.25s var(--settle);
+    }
+
+    #phone::placeholder {
+      color: var(--placeholder);
+      opacity: 1;
+    }
+
+    #phone:focus-visible {
+      border-color: var(--ink);
+      outline: max(0.09375rem, 0.06em) solid var(--ink);
+      outline-offset: 0.06em;
+    }
+
+    #phone[aria-invalid="true"] {
+      border-color: var(--danger);
+      outline-color: var(--danger);
+    }
+
+    [role="alert"] {
+      margin-top: -0.3em;
+      color: var(--danger);
+      font-size: 0.92em;
+    }
+
+    .consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6em;
+      cursor: pointer;
+      line-height: 1.42;
+    }
+
+    /* Align the control with the cap height of the first line of serif type. */
+    #consent {
+      flex: none;
+      width: 1.05em;
+      height: 1.05em;
+      margin: 0.22em 0 0;
+      accent-color: var(--ink);
+      cursor: pointer;
+    }
+
+    /* Keep compliance disclosures legible at high contrast directly above Submit. */
+    .notice {
+      color: var(--quiet);
+      font-size: 0.86em;
+      line-height: 1.48;
+    }
+
+    /* High-contrast Berman clickwrap with unmistakable underlined links above Submit. */
+    .clickwrap {
+      color: var(--ink);
+      font-size: 0.88em;
+      line-height: 1.48;
+    }
+
+    .clickwrap a {
+      color: var(--reach);
+      text-decoration-color: currentColor;
+      text-underline-offset: 0.2em;
+    }
+
+    /* Keep legal document titles intact on one line unless zoomed very narrow. */
+    @container (min-width: 14em) {
+      .clickwrap a {
+        white-space: nowrap;
+      }
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: 0.65;
+    }
+
+    .primary {
+      min-height: var(--control);
+      width: fit-content;
+      min-width: 10em;
+      display: inline-grid;
+      place-items: center;
+      padding: 0.55em 1.5em;
+      margin-top: 0.15em;
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: 0.25em;
+      font-weight: calc(var(--weight) + 100);
+      text-decoration: none;
+      transition: opacity 0.25s var(--settle);
+    }
+
+    #number {
+      display: flex;
+      gap: 0.85em;
+      align-items: baseline;
+      flex-wrap: wrap;
+      color: var(--quiet);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    #edit {
+      color: var(--ink);
+      text-decoration-line: underline;
+      text-decoration-thickness: max(0.0625rem, 0.055em);
+      text-decoration-color: var(--rule);
+      text-underline-offset: 0.22em;
+      padding-block: 0.2em;
+    }
+
+    @media (hover: hover) {
+      a:not(.primary):hover,
+      #edit:hover {
+        text-decoration-color: currentColor;
+        text-underline-offset: 0.16em;
+      }
+
+      .clickwrap a:hover {
+        color: var(--ink);
+      }
+
+      .primary:not(:disabled):hover {
+        opacity: 0.88;
+      }
+    }
+
+    /* Match the mark's position on index.html and legal.css on narrow screens. */
+    @media (max-width: 38rem) {
+      body {
+        --space: 2rem;
+      }
+
+      .primary {
+        width: 100%;
+      }
+    }
+
+    footer,
+    footer ul {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 2em;
+    }
+
+    footer {
+      row-gap: 0.4em;
+      margin-top: 3em;
+      font-size: clamp(0.8125rem, 0.77rem + 0.15vw, 0.9375rem);
+      line-height: 1.36;
+      font-weight: calc(var(--weight) + 10);
+      letter-spacing: 0.005em;
+      color: var(--quiet);
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    footer ul {
+      margin: -0.25em 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    footer ul a {
+      display: block;
+      padding-block: 0.25em;
+    }
+
+    footer a {
+      text-decoration-color: transparent;
+    }
+
+    footer a[aria-current] {
+      color: var(--ink);
+    }
+
+    @media (hover: hover) {
+      footer a:hover {
+        color: var(--ink);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/">
+      <svg class="mark" viewBox="0 0 252 360" role="img" aria-labelledby="mark-title">
+        <title id="mark-title">Ncarnate</title>
+        <path d="M197.98,2.98c-.53,72.05-.57,222.91-.58,246.02,0,1.66-1.35,3-3.01,3
+          h-52.04c-2.31,0-3.76,2.5-2.61,4.51,17.26,29.9,41.99,72.73,58.88,101.99
+          .54.93,1.53,1.5,2.6,1.5h47.77c1.66,0,3.01-1.35,3.01-3.01V3.01
+          c0-1.66-1.35-3.01-3.01-3.01h-48.01c-1.65,0-3,1.33-3.01,2.98Z"/>
+        <path d="M50.77,0H3.01C1.35,0,0,1.35,0,3.01v353.99c0,1.66,1.35,3.01,3.01,3.01
+          h47.99c1.66,0,3.01-1.35,3.01-3.01V111.01c0-1.66,1.35-3.01,3.01-3.01h52.64
+          c2.32,0,3.76-2.51,2.6-4.51L53.38,1.5c-.54-.93-1.53-1.5-2.6-1.5Z"/>
+      </svg>
+    </a>
+  </header>
+
+  <main>
+    <section id="start" aria-labelledby="title">
+      <h1 id="title">Text with Ncarnate</h1>
+      <p id="subhead">
+        Enter your US mobile number to connect with an Ncarnate agent by text.
+      </p>
+
+      <form id="form" method="post" autocomplete="off" novalidate>
+        <div class="field">
+          <label class="field-label" for="phone">Mobile number</label>
+          <input id="phone" type="tel" inputmode="tel" autocomplete="off" maxlength="32"
+            placeholder="(555) 555-0199" aria-describedby="error">
+        </div>
+
+        <p id="error" role="alert" hidden></p>
+
+        <label class="consent">
+          <input id="consent" type="checkbox" aria-describedby="disclosures clickwrap">
+          <span>I agree to receive customer support and account update texts from
+            Ncarnate Inc.</span>
+        </label>
+
+        <p class="notice" id="disclosures">
+          Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP
+          to opt out. Consent is not a condition of purchase. Mobile information will not be shared
+          with third parties or affiliates for marketing or promotional purposes.
+        </p>
+
+        <p class="clickwrap" id="clickwrap">
+          By clicking Submit, you agree to our
+          <a href="/legal/terms" target="_blank" rel="noreferrer">Terms of Service</a>
+          (and <a href="/legal/sms" target="_blank" rel="noreferrer">SMS Terms</a> if opted in)
+          and acknowledge our
+          <a href="/legal/privacy#text-messages" target="_blank"
+            rel="noreferrer">Privacy Policy</a>.
+        </p>
+
+        <button class="primary" type="submit" id="action" disabled>Submit</button>
+        <noscript><p class="notice">Enable JavaScript to submit this form.</p></noscript>
+      </form>
+    </section>
+
+    <section id="result" aria-labelledby="thanks" hidden>
+      <h1 id="thanks" tabindex="-1" aria-describedby="message">Thank you.</h1>
+      <p id="message">One of our agents will be in touch.</p>
+      <div id="number">
+        <span id="last"></span>
+        <button id="edit" type="button">Change number</button>
+      </div>
+      <p id="edit-error" role="alert" hidden></p>
+      <a class="primary" href="/">Done</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Ncarnate Inc.</p>
+    <ul>
+      <li><a href="/legal/terms">Terms of Service</a></li>
+      <li><a href="/legal/commercial-terms">Commercial Terms</a></li>
+      <li><a href="/legal/privacy">Privacy Policy</a></li>
+      <li><a href="/legal/sms">SMS Terms</a></li>
+      <li><a href="/sms" aria-current="page">SMS Opt-in</a></li>
+    </ul>
+  </footer>
+
+  <script>
+    function get(id) {
+      return document.getElementById(id);
+    }
+
+    const SMS_VERSION = '2026-12-31.2';
+    const form = get('form');
+    const phone = get('phone');
+    const consent = get('consent');
+    const action = get('action');
+    const edit = get('edit');
+    const error = get('error');
+    const invalid = 'Enter a valid 10-digit US number.';
+    const usNumber =
+      /^(?:\+?1[ .-]?)?(?:\([2-9]\d\d\)|[2-9]\d\d)[ .-]?[2-9](?!11)\d\d[ .-]?\d{4}$/;
+    let receipt;
+    let replaces;
+
+    function readNumber() {
+      const value = phone.value.trim().replace(/\s+/g, ' ');
+      if (!usNumber.test(value)) return '';
+      return value.replace(/\D/g, '').slice(-10);
+    }
+
+    function clearError() {
+      phone.removeAttribute('aria-invalid');
+      error.hidden = true;
+      error.textContent = '';
+    }
+
+    function showError(message) {
+      error.textContent = message;
+      error.hidden = false;
+      if (message === invalid) {
+        phone.setAttribute('aria-invalid', 'true');
+        phone.focus();
+      } else {
+        action.focus();
+      }
+    }
+
+    function showResult(digits) {
+      get('thanks').textContent = digits ? 'Thank you.' : 'No texts requested.';
+      get('message').textContent = digits
+        ? 'One of our agents will be in touch.'
+        : 'Your SMS preferences haven’t changed.';
+      get('last').textContent = digits ? '••• ' + digits.slice(-4) : '';
+      get('last').hidden = !digits;
+      edit.textContent = digits ? 'Change number' : 'Back to form';
+      form.reset();
+      get('start').hidden = true;
+      get('result').hidden = false;
+      get('thanks').focus();
+    }
+
+    async function save(body, expected) {
+      const response = await fetch('https://api.ncarnate.ai/api/v1/sms/opt-in', {
+        method: 'POST',
+        credentials: 'omit',
+        redirect: 'error',
+        keepalive: expected === 'corrected',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(12000)
+      });
+      const result = await response.json();
+      if (!response.ok || result.status !== expected) {
+        throw new Error(result.error?.code);
+      }
+    }
+
+    function request(digits) {
+      // One receipt per attempt, including retries after a lost response.
+      receipt ??= crypto.randomUUID();
+      return save({
+        receipt,
+        replaces,
+        phone: '+1' + digits,
+        consent: true,
+        version: SMS_VERSION
+      }, 'pending');
+    }
+
+    async function retract() {
+      await save({ correct: receipt }, 'corrected');
+      replaces = receipt;
+      receipt = undefined;
+    }
+
+    form.addEventListener('input', function(event) {
+      if (event.target === phone && receipt) consent.checked = false;
+      clearError();
+    });
+
+    phone.addEventListener('blur', function() {
+      const digits = readNumber();
+      if (!digits) return;
+      phone.value = '(' + digits.slice(0, 3) + ') ' + digits.slice(3, 6) + '-' + digits.slice(6);
+    });
+
+    form.addEventListener('submit', async function(event) {
+      event.preventDefault();
+      if (action.disabled) return;
+      clearError();
+      if (!consent.checked) {
+        receipt = undefined;
+        showResult('');
+        return;
+      }
+
+      const digits = readNumber();
+      if (!digits) return showError(invalid);
+
+      let problem;
+      for (const field of form.elements) field.disabled = true;
+      try {
+        try {
+          await request(digits);
+        } catch (failure) {
+          // The first save succeeded but its response was lost, and the visitor
+          // changed the number before retrying. Close that receipt before replacing it.
+          if (failure.message !== 'INVALID_RECEIPT') throw failure;
+          await retract();
+          await request(digits);
+        }
+      } catch (failure) {
+        problem = 'We couldn’t confirm your request. Please try again.';
+        if (failure.message === 'INVALID_PHONE') problem = invalid;
+        if (failure.message === 'RATE_LIMITED') {
+          problem = 'Too many attempts. Please try again in a minute.';
+        }
+      } finally {
+        for (const field of form.elements) field.disabled = false;
+      }
+      if (problem) showError(problem);
+      else showResult(digits);
+    });
+
+    edit.addEventListener('click', async function() {
+      if (receipt) {
+        // Cancel before asking for a replacement, even if the visitor then leaves.
+        edit.disabled = true;
+        get('edit-error').hidden = true;
+        try {
+          await retract();
+        } catch {
+          get('edit-error').textContent = 'We couldn’t cancel that request. Please try again.';
+          get('edit-error').hidden = false;
+          return;
+        } finally {
+          edit.disabled = false;
+        }
+      }
+      get('last').textContent = '';
+      get('result').hidden = true;
+      get('start').hidden = false;
+      form.reset();
+      clearError();
+      phone.focus();
+    });
+
+    window.addEventListener('pageshow', function() {
+      form.reset();
+      clearError();
+    });
+    action.disabled = false;
+  </script>
+</body>
+</html>
